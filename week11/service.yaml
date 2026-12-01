@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: week11-nginx-service
+spec:
+  type: ClusterIP
+  selector:
+    app: week11-nginx
+  ports:
+    - port: 80
+      targetPort: 80

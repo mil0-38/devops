@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: week10-nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: week10-nginx
+  template:
+    metadata:
+      labels:
+        app: week10-nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.26.3
+          ports:
+            - containerPort: 80
+          env:
+            - name: MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: nginx-config
+                  key: message
+            - name: PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: week10-secret
+                  key: PASSWORD
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/config
+      volumes:
+        - name: config-volume
+          configMap:
+            name: nginx-config
