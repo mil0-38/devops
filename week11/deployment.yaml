@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: week11-nginx
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: week11-nginx
+  template:
+    metadata:
+      labels:
+        app: week11-nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.26.3
+          ports:
+            - containerPort: 80
