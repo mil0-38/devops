@@ -1,3 +1,4 @@
 .env
 work/week04/backups/
 work/week04/restore-check/
+guestbook/k8s/secret.yaml
