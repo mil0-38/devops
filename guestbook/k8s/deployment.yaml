@@ -17,6 +17,19 @@ spec:
           image: ghcr.io/mil0-38/guestbook:v1
           ports:
             - containerPort: 5000
+                    livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5
           envFrom:
             - configMapRef:
                 name: guestbook-config
