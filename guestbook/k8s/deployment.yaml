@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ghcr.io/mil0-38/guestbook:v1
+          image: ghcr.io/mil0-38/guestbook:5b2c4b0
           ports:
             - containerPort: 5000
           livenessProbe:
