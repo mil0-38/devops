@@ -12,6 +12,8 @@ spec:
       labels:
         app: guestbook
     spec:
+      imagePullSecrets:
+        - name: ghcr-secret
       containers:
         - name: web
           image: ghcr.io/mil0-38/guestbook:5b2c4b0
